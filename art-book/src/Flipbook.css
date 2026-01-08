@@ -1,0 +1,161 @@
+:root {
+  --bg: #0b0b10;
+  --panel: #11111a;
+  --paper: #141421;
+  --ink: #f3f4ff;
+  --muted: rgba(243, 244, 255, 0.65);
+  --stroke: rgba(255, 255, 255, 0.10);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+.stage {
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(120, 80, 255, 0.18), transparent 60%),
+              radial-gradient(900px 500px at 90% 20%, rgba(255, 80, 180, 0.14), transparent 55%),
+              var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  padding: 18px 18px 8px;
+  display: flex;
+  justify-content: center;
+}
+.brand {
+  width: min(1100px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 0 20px rgba(255,255,255,0.25);
+}
+.title { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+.sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.book-frame {
+  width: min(1100px, calc(100% - 28px));
+  margin: 10px auto 0;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.flipbook {
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+}
+
+.page {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.page-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+}
+
+.page-label {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 12px;
+  color: rgba(243,244,255,0.55);
+}
+
+.cover {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+  background: radial-gradient(600px 420px at 50% 10%, rgba(255,255,255,0.10), transparent 60%),
+              var(--paper);
+}
+.cover h1 { margin: 0 0 10px; font-size: clamp(22px, 3.2vw, 36px); }
+.cover h2 { margin: 0 0 10px; font-size: clamp(18px, 2.6vw, 28px); }
+.cover p { margin: 4px 0; color: var(--muted); }
+.cover-note { font-size: 12px; opacity: 0.85; }
+
+/* Scrapbook layout: 1 big + 2 stacked */
+.scrap {
+  height: 100%;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "a b"
+    "a c";
+}
+
+.card {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.25);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(243,244,255,0.92);
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(6px);
+}
+
+.card-a { grid-area: a; }
+.card-b { grid-area: b; }
+.card-c { grid-area: c; }
+
+/* Narrow screens: stack scrapbook cards (still max 3) */
+@media (max-width: 520px) {
+  .scrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-areas:
+      "a"
+      "b"
+      "c";
+  }
+  .book-frame { padding: 10px; border-radius: 14px; }
+}
+
+.footer-hint {
+  padding: 14px 18px 22px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
